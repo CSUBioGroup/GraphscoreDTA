@@ -129,8 +129,8 @@ def main():
             l_, evaluation_ = valid(model, test_loader_compound, criterion,device)
             print(f'epoch {epoch+1} train_loss {ll:.5f} valid_loss {l:.5f}')
             clear_output()
-            if evaluation_['CORR']>best_R:
-                best_R= evaluation_['CORR']
+            if evaluation['CORR']>best_R:
+                best_R= evaluation['CORR']
                 torch.save({'model': model.state_dict()}, '../model/model.pth')
         scheduler.step()
 
